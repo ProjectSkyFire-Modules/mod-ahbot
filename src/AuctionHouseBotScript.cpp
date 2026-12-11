@@ -3,6 +3,7 @@
  * Ported to SkyFire 5.4.8
 */
 
+#include "AHBotRBAC.h"
 #include "Chat.h"
 #include "Common.h"
 #include "ScriptMgr.h"
@@ -81,15 +82,15 @@ public:
     {
         static std::vector<ChatCommand> AHBotCommandTable =
         {
-            { "update", rbac::RBAC_PERM_COMMAND_RELOAD, true,  &HandleAHBotUpdateCommand, "", },
-            { "reload", rbac::RBAC_PERM_COMMAND_RELOAD, true,  &HandleAHBotReloadCommand, "", },
-            { "empty",  rbac::RBAC_PERM_COMMAND_RELOAD, true,  &HandleAHBotEmptyCommand,  "", },
-            { "help",   rbac::RBAC_PERM_COMMAND_RELOAD, true,  &HandleAHBotHelpCommand,   "", },
+            { "update", AHBotRBAC::UPDATE, true,  &HandleAHBotUpdateCommand, "", },
+            { "reload", AHBotRBAC::RELOAD, true,  &HandleAHBotReloadCommand, "", },
+            { "empty",  AHBotRBAC::EMPTY, true,  &HandleAHBotEmptyCommand,  "", },
+            { "help",   AHBotRBAC::HELP, true,  &HandleAHBotHelpCommand,   "", },
         };
 
         static std::vector<ChatCommand> commandTable =
         {
-            { "ahbot", rbac::RBAC_PERM_COMMAND_RELOAD, true, NULL, "", AHBotCommandTable },
+            { "ahbot", AHBotRBAC::ROOT, true, NULL, "", AHBotCommandTable },
         };
 
         return commandTable;

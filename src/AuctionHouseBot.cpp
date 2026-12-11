@@ -18,6 +18,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
  */
 
+#include "AHBotRBAC.h"
 #include "ObjectMgr.h"
 #include "AuctionHouseMgr.h"
 #include "AuctionHouseBot.h"
@@ -1887,6 +1888,7 @@ void AuctionHouseBot::LoadModuleConfigFile()
     std::string dist = dir + "/mod_ahbot.conf.dist";
     if (!sConfigMgr->LoadMore(conf.c_str()))
         sConfigMgr->LoadMore(dist.c_str());
+    AHBotRBAC::Register();
 }
 
 void AuctionHouseBot::ResolveAuctioneers()
